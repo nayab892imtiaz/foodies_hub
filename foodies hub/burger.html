@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delicious Burgers</title>
+  <style>
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: linear-gradient(to right, #fff0e6, #ffe0cc);
+}
+
+.food-navbar {
+  background: #ff5722;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-size: 2rem;
+  color: #fff8e1;
+  text-shadow: 1px 1px #d84315;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #fff176;
+  transform: translateY(-2px);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #ffcc80;
+  width: 0%;
+  left: 0;
+  bottom: -5px;
+  transition: 0.4s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #ff7043;
+    flex-direction: column;
+    width: 200px;
+    border-radius: 0 0 10px 10px;
+    padding: 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: #fff5e1;
+  color: #333;
+}
+
+.food-navbar {
+  background: #ff5722;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff9f5;
+      color: #3b2f2f;
+      padding: 30px;
+    }
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 45px;
+      color: #bf360c;
+      font-weight: 700;
+      font-family: 'Arial Black', Arial, sans-serif;
+      letter-spacing: 1.2px;
+    }
+
+    @keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+    .card-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .burger-card {
+      background: #fff1e6;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(191, 54, 12, 0.25);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .burger-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 30px rgba(191, 54, 12, 0.4);
+    }
+
+    .burger-card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 18px;
+      border: 5px solid #bf360c;
+      box-shadow: 0 4px 15px rgba(191, 54, 12, 0.3);
+      background: #fff6f0;
+    }
+
+    .burger-card h2 {
+      font-size: 1.8rem;
+      color: #9c2a00;
+      margin-bottom: 14px;
+    }
+
+    .burger-card .description {
+      font-size: 1rem;
+      color: #6e4a3e;
+      margin-bottom: 14px;
+      line-height: 1.4;
+      min-height: 60px;
+    }
+
+    .burger-card .ingredients {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #7e5948;
+      margin-bottom: 18px;
+    }
+
+    .burger-card .price {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #27ae60;
+      margin-top: auto;
+    }
+
+    @media (max-width: 400px) {
+      .burger-card img {
+        width: 130px;
+        height: 130px;
+      }
+      .title {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+
+</head>
+<body>
+    <nav class="food-navbar">
+    <div class="logo">🍔 Foodies Hub</div>
+    <ul class="nav-links">
+        <li><a href="#home">🏠 Home</a></li>
+    <li><a href="#menu">📜 Menu</a></li>
+    <li><a href="#deals">💰 Deals</a></li>
+    <li><a href="#about">ℹ️ About</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+  </nav>
+   
+
+  <h1 class="title">🍔 Delicious Burgers</h1>
+
+  <div class="card-container">
+
+    <div class="burger-card">
+      <img src="assets/img/Classic Burger.jpg" alt="Classic Burger" />
+      <h2>Classic Burger</h2>
+      <p class="description">Juicy beef patty with lettuce, tomato, and our secret sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, lettuce, tomato, pickles, sauce</p>
+      <p class="price">$7.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/cheese burger.jpg" alt="Cheeseburger" />
+      <h2>Cheeseburger</h2>
+      <p class="description">Classic burger topped with melted cheddar cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, cheddar, lettuce, tomato, sauce</p>
+      <p class="price">$8.49</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Bacon Burger.jpg" alt="Bacon Burger" />
+      <h2>Bacon Burger</h2>
+      <p class="description">Beef patty with crispy bacon, cheddar cheese, and BBQ sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, bacon, cheddar, BBQ sauce</p>
+      <p class="price">$9.29</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Veggie Burger.jpg" alt="Veggie Burger" />
+      <h2>Veggie Burger</h2>
+      <p class="description">Delicious plant-based patty with fresh veggies and aioli.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Veggie patty, lettuce, tomato, aioli</p>
+      <p class="price">$8.79</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Mushroom Swiss Burger.jpg" alt="Mushroom Swiss Burger" />
+      <h2>Mushroom Swiss</h2>
+      <p class="description">Beef patty with sautéed mushrooms and melted Swiss cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, mushrooms, Swiss cheese</p>
+      <p class="price">$9.49</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/BBQ Burger.jpg" alt="BBQ Burger" />
+      <h2>BBQ Burger</h2>
+      <p class="description">Smoky BBQ sauce, crispy onion rings, cheddar, and bacon.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, BBQ sauce, onion rings, cheddar, bacon</p>
+      <p class="price">$9.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Spicy Burger.jpg" alt="Spicy Burger" />
+      <h2>Spicy Burger</h2>
+      <p class="description">Spicy jalapeños, pepper jack cheese, and chipotle mayo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, jalapeños, pepper jack, chipotle mayo</p>
+      <p class="price">$9.29</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Blue Cheese Burger.jpg" alt="Blue Cheese Burger" />
+      <h2>Blue Cheese Burger</h2>
+      <p class="description">Topped with creamy blue cheese and caramelized onions.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, blue cheese, caramelized onions</p>
+      <p class="price">$9.79</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Avocado Burger.jpg" alt="Avocado Burger" />
+      <h2>Avocado Burger</h2>
+      <p class="description">Fresh avocado slices with pepper jack and chipotle mayo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, avocado, pepper jack, chipotle mayo</p>
+      <p class="price">$9.69</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Double Cheeseburger.jpg" alt="Double Cheeseburger" />
+      <h2>Double Cheeseburger</h2>
+      <p class="description">Two juicy beef patties with double cheddar cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Double beef patties, cheddar cheese, lettuce, tomato</p>
+      <p class="price">$11.49</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Turkey Burger.jpg" alt="Turkey Burger" />
+      <h2>Turkey Burger</h2>
+      <p class="description">Lean turkey patty with lettuce, tomato, and cranberry mayo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Turkey patty, lettuce, tomato, cranberry mayo</p>
+      <p class="price">$8.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Hawaiian Burger.jpg" alt="Hawaiian Burger" />
+      <h2>Hawaiian Burger</h2>
+      <p class="description">Beef patty topped with grilled pineapple, ham, and teriyaki sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, pineapple, ham, teriyaki sauce</p>
+      <p class="price">$10.29</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Breakfast Burger.jpg" alt="Breakfast Burger" />
+      <h2>Breakfast Burger</h2>
+      <p class="description">Burger with fried egg, bacon, cheddar, and hash browns.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, fried egg, bacon, cheddar, hash browns</p>
+      <p class="price">$10.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Black Bean Burger.jpg" alt="Black Bean Burger" />
+      <h2>Black Bean Burger</h2>
+      <p class="description">Spicy black bean patty with avocado and chipotle mayo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Black bean patty, avocado, chipotle mayo</p>
+      <p class="price">$8.79</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Swiss Burger.jpg" alt="Swiss Burger" />
+      <h2>Swiss Burger</h2>
+      <p class="description">Juicy beef patty topped with Swiss cheese and sautéed mushrooms.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patty, Swiss cheese, mushrooms</p>
+      <p class="price">$9.49</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Sliders.jpg" alt="Sliders" />
+      <h2>Sliders</h2>
+      <p class="description">Three mini beef burgers served with cheddar and pickles.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Beef patties, cheddar, pickles, sauce</p>
+      <p class="price">$9.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Fried Chicken Burger.jpg" alt="Fried Chicken Burger" />
+      <h2>Fried Chicken Burger</h2>
+      <p class="description">Crispy fried chicken breast with lettuce, tomato, and mayo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Fried chicken, lettuce, tomato, mayo</p>
+      <p class="price">$9.49</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Buffalo Chicken Burger.jpg" alt="Buffalo Chicken Burger" />
+      <h2>Buffalo Chicken Burger</h2>
+      <p class="description">Spicy buffalo chicken patty with blue cheese dressing.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Buffalo chicken, blue cheese, lettuce</p>
+      <p class="price">$9.99</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Veggie Deluxe Burger.jpg" alt="Veggie Deluxe Burger" />
+      <h2>Veggie Deluxe</h2>
+      <p class="description">Grilled veggie patty with avocado, sprouts, tomato, and aioli.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Veggie patty, avocado, sprouts, aioli</p>
+      <p class="price">$9.29</p>
+    </div>
+
+    <div class="burger-card">
+      <img src="assets/img/Turkey Avocado Burger.jpg" alt="Turkey Avocado Burger" />
+      <h2>Turkey Avocado Burger</h2>
+      <p class="description">Lean turkey patty topped with fresh avocado and Swiss cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Turkey patty, avocado, Swiss cheese</p>
+      <p class="price">$9.59</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

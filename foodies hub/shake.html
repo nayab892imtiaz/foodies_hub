@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Signature Shakes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <style>
+      body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: linear-gradient(to right, #fff0e6, #ffe0cc);
+}
+
+.food-navbar {
+  background: #ff5722;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-size: 2rem;
+  color: #fff8e1;
+  text-shadow: 1px 1px #d84315;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #fff176;
+  transform: translateY(-2px);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #ffcc80;
+  width: 0%;
+  left: 0;
+  bottom: -5px;
+  transition: 0.4s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #ff7043;
+    flex-direction: column;
+    width: 200px;
+    border-radius: 0 0 10px 10px;
+    padding: 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: #fff5e1;
+  color: #333;
+}
+
+.food-navbar {
+  background: #ff5722;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+   * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #3e3e3e;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ff5f6d;
+  font-weight: 900;
+  font-family: 'Fredoka One', cursive;
+  text-shadow: 2px 2px 8px #ff9a9e;
+  letter-spacing: 3px;
+  animation: popIn 1s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.shake-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(255, 95, 109, 0.25);
+  padding: 25px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.shake-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, #ff5f6d 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+  border-radius: 24px;
+}
+
+.shake-card:hover::before {
+  opacity: 0.15;
+}
+
+.shake-card:hover {
+  transform: translateY(-15px) rotate(-2deg) scale(1.05);
+  box-shadow: 0 20px 40px rgba(255, 95, 109, 0.45);
+  z-index: 1;
+}
+
+.shake-card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 6px solid #ff5f6d;
+  box-shadow: 0 10px 20px rgba(255, 95, 109, 0.35);
+  background: #fff0f2;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.shake-card:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.shake-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #ff3a4a;
+  font-weight: 700;
+  font-family: 'Fredoka One', cursive;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 4px #ffa1a7;
+  z-index: 2;
+}
+
+.shake-card .description {
+  font-size: 1.1rem;
+  color: #6b4a3e;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.shake-card .ingredients {
+  font-size: 0.95rem;
+  color: #a05a4f;
+  margin-bottom: 18px;
+  font-style: normal;
+  background: #fff0f2;
+  padding: 8px 15px;
+  border-radius: 15px;
+  font-weight: 600;
+  box-shadow: inset 2px 2px 5px rgba(255, 95, 109, 0.15);
+  z-index: 2;
+}
+
+.shake-card .price {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #27ae60;
+  margin-top: auto;
+  text-shadow: 1px 1px 6px #1e8449;
+  z-index: 2;
+}
+
+@media (max-width: 450px) {
+  .shake-card img {
+    width: 130px;
+    height: 130px;
+  }
+  .title {
+    font-size: 2.5rem;
+  }
+}
+
+</style>
+  <nav class="food-navbar">
+    <div class="logo">🍔 Foodies Hub</div>
+    <ul class="nav-links">
+        <li><a href="#home">🏠 Home</a></li>
+    <li><a href="#menu">📜 Menu</a></li>
+    <li><a href="#deals">💰 Deals</a></li>
+    <li><a href="#about">ℹ️ About</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+  </nav>
+   
+  <h1 class="title">🍹 Our Signature Shakes</h1>
+
+  <div class="card-container">
+
+    <div class="shake-card">
+      <img src="assets/img/Strawberry Bliss.jpg" alt="Strawberry Bliss" />
+      <h2>Strawberry Bliss</h2>
+      <p class="description">A creamy, fruity shake bursting with fresh strawberry flavor.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Strawberries, vanilla ice cream, milk, whipped cream</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Choco Overload.jpg" alt="Choco Overload" />
+      <h2>Choco Overload</h2>
+      <p class="description">Thick, rich, and indulgent. A chocolate lover’s dream.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Chocolate syrup, cocoa, chocolate ice cream, milk</p>
+      <p class="price">$6.49</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Banana Boost.jpg" alt="Banana Boost" />
+      <h2>Banana Boost</h2>
+      <p class="description">Smooth, energizing, and naturally sweet.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Banana, honey, vanilla yogurt, milk</p>
+      <p class="price">$5.49</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/mango magic.jpg" alt="Mango Magic" />
+      <h2>Mango Magic</h2>
+      <p class="description">Tropical flavor with a smooth texture.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Ripe mangoes, milk, vanilla ice cream</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Peanut Butter Power.jpg" alt="Peanut Butter Power" />
+      <h2>Peanut Butter Power</h2>
+      <p class="description">Creamy with a nutty punch and protein boost.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Peanut butter, banana, milk, vanilla protein powder</p>
+      <p class="price">$6.29</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Cookie and Cream.jpg" alt="Cookies & Cream" />
+      <h2>Cookies & Cream</h2>
+      <p class="description">Crunchy, sweet, and totally satisfying.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Crushed Oreos, vanilla ice cream, milk</p>
+      <p class="price">$6.49</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Vanilla Classic.jpg" alt="Vanilla Classic" />
+      <h2>Vanilla Classic</h2>
+      <p class="description">A timeless creamy treat.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Vanilla ice cream, milk, vanilla extract</p>
+      <p class="price">$4.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/coffee buzz.jpg" alt="Coffee Buzz" />
+      <h2>Coffee Buzz</h2>
+      <p class="description">A caffeine-lovers shake with dessert vibes.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Cold brew, coffee ice cream, chocolate drizzle</p>
+      <p class="price">$6.79</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Blueberry Burst.jpg" alt="Blueberry Burst" />
+      <h2>Blueberry Burst</h2>
+      <p class="description">Sweet-tart berries in every sip.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Blueberries, yogurt, honey, almond milk</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Salted Caramel.jpg" alt="Salted Caramel" />
+      <h2>Salted Caramel</h2>
+      <p class="description">Perfect balance of sweet and salty.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Caramel sauce, sea salt, vanilla ice cream, milk</p>
+      <p class="price">$6.49</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Nutella Swirl.jpg" alt="Nutella Swirl" />
+      <h2>Nutella Swirl</h2>
+      <p class="description">Chocolate-hazelnut heaven in a glass.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Nutella, vanilla ice cream, milk, whipped cream</p>
+      <p class="price">$6.59</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Pineapple Coconut.jpg" alt="Pineapple Coconut" />
+      <h2>Pineapple Coconut</h2>
+      <p class="description">A beachy piña colada-style refreshment.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Pineapple, coconut milk, vanilla ice cream</p>
+      <p class="price">$6.29</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Matcha Green Shake.jpg" alt="Matcha Green Shake" />
+      <h2>Matcha Green Shake</h2>
+      <p class="description">An energizing blend of green tea and creaminess.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Matcha powder, vanilla ice cream, almond milk</p>
+      <p class="price">$6.79</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Raspberry Cream.jpg" alt="Raspberry Cream" />
+      <h2>Raspberry Cream</h2>
+      <p class="description">Tangy and sweet with a creamy twist.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Raspberries, yogurt, honey, vanilla ice cream</p>
+      <p class="price">$5.89</p>
+    </div>
+
+      <div class="shake-card">
+      <img src="assets/img/Mocha Fudge .jpg" alt="Mocha Fudge" />
+      <h2>Mocha Fudge</h2>
+      <p class="description">Deep coffee and chocolate indulgence.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Espresso, fudge syrup, chocolate ice cream</p>
+      <p class="price">$6.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Avocado Honey.jpg" alt="Avocado Honey" />
+      <h2>Avocado Honey</h2>
+      <p class="description">Creamy and rich with a touch of sweetness.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Avocado, honey, milk, vanilla extract</p>
+      <p class="price">$6.59</p>
+    </div>
+
+      <div class="shake-card">
+      <img src="assets/img/Cherry Bomb.jpg" alt="Cherry Bomb" />
+      <h2>Cherry Bomb</h2>
+      <p class="description">A blast of cherry flavor with creamy undertones.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Cherries, vanilla ice cream, cherry syrup</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Pumpkin Spice .jpg" alt="Pumpkin Spice" />
+      <h2>Pumpkin Spice</h2>
+      <p class="description">Your favorite fall flavor—now in shake form.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Pumpkin puree, cinnamon, nutmeg, ice cream</p>
+      <p class="price">$6.69</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Almond Date Delight.jpg" alt="Almond Date Delight" />
+      <h2>Almond Date Delight</h2>
+      <p class="description">Naturally sweet and nutty with a smooth finish.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Almond milk, dates, vanilla ice cream, cinnamon</p>
+      <p class="price">$6.39</p>
+    </div>
+
+    <div class="shake-card">
+      <img src="assets/img/Mint Chocolate Chill.jpg" alt="Mint Chocolate Chill" />
+      <h2>Mint Chocolate Chill</h2>
+      <p class="description">Cool mint and rich chocolate—a refreshing combo.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Mint extract, chocolate chips, vanilla ice cream, milk</p>
+      <p class="price">$6.49</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

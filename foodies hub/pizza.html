@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Delicious Pizzas</title>
+  <style>
+  body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: linear-gradient(to right, #fff0e6, #ffe0cc);
+}
+
+.food-navbar {
+  background: #ff5722;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-size: 2rem;
+  color: #fff8e1;
+  text-shadow: 1px 1px #d84315;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #fff176;
+  transform: translateY(-2px);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #ffcc80;
+  width: 0%;
+  left: 0;
+  bottom: -5px;
+  transition: 0.4s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #ff7043;
+    flex-direction: column;
+    width: 200px;
+    border-radius: 0 0 10px 10px;
+    padding: 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: #fff5e1;
+  color: #333;
+}
+
+.food-navbar {
+  background: #ff5722;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #3e3e3e;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ff5f6d;
+  font-weight: 900;
+  font-family: 'Fredoka One', cursive;
+  text-shadow: 2px 2px 8px #ff9a9e;
+  letter-spacing: 3px;
+  animation: popIn 1s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.pizza-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(255, 95, 109, 0.25);
+  padding: 25px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pizza-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, #ff5f6d 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+  border-radius: 24px;
+}
+
+.pizza-card:hover::before {
+  opacity: 0.15;
+}
+
+.pizza-card:hover {
+  transform: translateY(-15px) rotate(-2deg) scale(1.05);
+  box-shadow: 0 20px 40px rgba(255, 95, 109, 0.45);
+  z-index: 1;
+}
+
+.pizza-card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 6px solid #ff5f6d;
+  box-shadow: 0 10px 20px rgba(255, 95, 109, 0.35);
+  background: #fff0f2;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.pizza-card:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.pizza-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #ff3a4a;
+  font-weight: 700;
+  font-family: 'Fredoka One', cursive;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 4px #ffa1a7;
+  z-index: 2;
+}
+
+.pizza-card .description {
+  font-size: 1.1rem;
+  color: #6b4a3e;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.pizza-card .ingredients {
+  font-size: 0.95rem;
+  color: #a05a4f;
+  margin-bottom: 18px;
+  font-style: normal;
+  background: #fff0f2;
+  padding: 8px 15px;
+  border-radius: 15px;
+  font-weight: 600;
+  box-shadow: inset 2px 2px 5px rgba(255, 95, 109, 0.15);
+  z-index: 2;
+}
+
+.pizza-card .price {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #27ae60;
+  margin-top: auto;
+  text-shadow: 1px 1px 6px #1e8449;
+  z-index: 2;
+}
+
+@media (max-width: 450px) {
+  .pizza-card img {
+    width: 130px;
+    height: 130px;
+  }
+  .title {
+    font-size: 2.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+    <nav class="food-navbar">
+    <div class="logo">🍔 Foodies Hub</div>
+    <ul class="nav-links">
+        <li><a href="#home">🏠 Home</a></li>
+    <li><a href="#menu">📜 Menu</a></li>
+    <li><a href="#deals">💰 Deals</a></li>
+    <li><a href="#about">ℹ️ About</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+  </nav>
+   
+
+  <h1 class="title">🍕 Our Delicious Pizzas</h1>
+
+  <div class="card-container">
+
+    <div class="pizza-card">
+      <img src="assets/img/Margherita Pizza.jpg" alt="Margherita Pizza" />
+      <h2>Margherita</h2>
+      <p class="description">Classic pizza with fresh tomatoes, mozzarella, and basil.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, mozzarella, basil, olive oil</p>
+      <p class="price">$8.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Pepperoni Pizza.jpg" alt="Pepperoni Pizza" />
+      <h2>Pepperoni</h2>
+      <p class="description">A crowd favorite loaded with pepperoni slices and mozzarella cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, mozzarella, pepperoni</p>
+      <p class="price">$10.49</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/BBQ Chicken Pizza.jpg" alt="BBQ Chicken Pizza" />
+      <h2>BBQ Chicken</h2>
+      <p class="description">Tangy BBQ sauce topped with grilled chicken, onions, and cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> BBQ sauce, chicken, onions, mozzarella</p>
+      <p class="price">$11.29</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Veggie Pizza.jpg" alt="Veggie Pizza" />
+      <h2>Veggie</h2>
+      <p class="description">Loaded with bell peppers, onions, mushrooms, olives, and cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, mozzarella, mixed vegetables</p>
+      <p class="price">$9.79</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Hawaiian Pizza.jpg" alt="Hawaiian Pizza" />
+      <h2>Hawaiian</h2>
+      <p class="description">Classic combo of ham and pineapple on a cheesy base.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, mozzarella, ham, pineapple</p>
+      <p class="price">$10.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Four Cheese Pizza.jpg" alt="Four Cheese Pizza" />
+      <h2>Four Cheese</h2>
+      <p class="description">A rich blend of mozzarella, cheddar, parmesan, and gouda cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Mozzarella, cheddar, parmesan, gouda</p>
+      <p class="price">$11.49</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Meat Lovers Pizza.jpg" alt="Meat Lovers Pizza" />
+      <h2>Meat Lovers</h2>
+      <p class="description">Loaded with pepperoni, sausage, bacon, and ham on a cheesy crust.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Pepperoni, sausage, bacon, ham, mozzarella</p>
+      <p class="price">$12.29</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Buffalo Chicken Pizza.jpg" alt="Buffalo Chicken Pizza" />
+      <h2>Buffalo Chicken</h2>
+      <p class="description">Spicy buffalo sauce, chicken, and blue cheese crumbles.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Buffalo sauce, chicken, blue cheese, mozzarella</p>
+      <p class="price">$11.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Spinach & Feta Pizza.jpg" alt="Spinach & Feta Pizza" />
+      <h2>Spinach & Feta</h2>
+      <p class="description">Fresh spinach and tangy feta cheese over tomato sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Spinach, feta, tomato sauce, mozzarella</p>
+      <p class="price">$10.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Supreme Pizza.jpg" alt="Supreme Pizza" />
+      <h2>Supreme</h2>
+      <p class="description">Pepperoni, sausage, peppers, onions, olives, and mushrooms.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Mixed meats and veggies, tomato sauce, mozzarella</p>
+      <p class="price">$12.49</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Marinara Pizza.jpg" alt="Marinara Pizza" />
+      <h2>Marinara</h2>
+      <p class="description">Simple pizza with garlic, oregano, tomato sauce, no cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, garlic, oregano, olive oil</p>
+      <p class="price">$7.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Prosciutto Pizza.jpg" alt="Prosciutto Pizza" />
+      <h2>Prosciutto</h2>
+      <p class="description">Thinly sliced prosciutto with arugula and parmesan.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Prosciutto, arugula, parmesan, mozzarella</p>
+      <p class="price">$13.29</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Pesto Chicken Pizza.jpg" alt="Pesto Chicken Pizza" />
+      <h2>Pesto Chicken</h2>
+      <p class="description">Pesto sauce, grilled chicken, sun-dried tomatoes, and cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Pesto, chicken, sun-dried tomatoes, mozzarella</p>
+      <p class="price">$12.19</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Mediterranean Pizza.jpg" alt="Mediterranean Pizza" />
+      <h2>Mediterranean</h2>
+      <p class="description">Olives, artichokes, feta, tomatoes, and oregano.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Olives, artichokes, feta, tomatoes, oregano</p>
+      <p class="price">$11.49</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Hawaiian BBQ Pizza.jpg" alt="Hawaiian BBQ Pizza" />
+      <h2>Hawaiian BBQ</h2>
+      <p class="description">BBQ sauce base with ham, pineapple, and red onions.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> BBQ sauce, ham, pineapple, red onion, mozzarella</p>
+      <p class="price">$11.99</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Cheeseburger Pizza.jpg" alt="Cheeseburger Pizza" />
+      <h2>Cheeseburger</h2>
+      <p class="description">Ground beef, cheddar, pickles, onions, and special sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Ground beef, cheddar, pickles, onions, special sauce</p>
+      <p class="price">$12.59</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Philly Cheese Steak.jpg" alt="Philly Cheese Steak Pizza" />
+      <h2>Philly Cheese Steak</h2>
+      <p class="description">Steak strips, onions, peppers, mushrooms, and cheese sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Steak, onions, peppers, mushrooms, cheese sauce</p>
+      <p class="price">$13.19</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Buffalo Veggie Pizza.jpg" alt="Buffalo Veggie Pizza" />
+      <h2>Buffalo Veggie</h2>
+      <p class="description">Buffalo sauce, mixed veggies, and vegan cheese option.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Buffalo sauce, veggies, vegan cheese</p>
+      <p class="price">$11.79</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Classic Cheese Pizza.jpg" alt="Classic Cheese Pizza" />
+      <h2>Classic Cheese</h2>
+      <p class="description">Simple and delicious with tomato sauce and mozzarella cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomato sauce, mozzarella</p>
+      <p class="price">$8.49</p>
+    </div>
+
+    <div class="pizza-card">
+      <img src="assets/img/Caprese Pizza.jpg" alt="Caprese Pizza" />
+      <h2>Caprese</h2>
+      <p class="description">Fresh tomatoes, mozzarella, basil, and balsamic glaze drizzle.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Tomatoes, mozzarella, basil, balsamic glaze</p>
+      <p class="price">$10.99</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

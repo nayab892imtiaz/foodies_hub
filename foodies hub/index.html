@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="Description" content="Enter your description here" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Foodies Hub</title>
+  <style>
+    #animationCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="food-navbar">
+    <div class="logo">🍔 Foodies Hub</div>
+    <ul class="nav-links">
+      <li><a href="#home">🏠 Home</a></li>
+      <li><a href="#menu">📜 Menu</a></li>
+      <li><a href="#deals">💰 Deals</a></li>
+      <li><a href="#about">ℹ️ About</a></li>
+      <li><a href="#contact">📞 Contact</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to Foodies Hub</h1>
+      <p>Your one-stop destination for irresistible flavors, fast delivery, and happy vibes! 🍕🌮🍔</p>
+      <a href="#" class="btn-order">Order Now</a>
+    </div>
+    <div class="hero-img">
+      <img src="assets/img/homepage2.jpg" alt="Delicious Food">
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <h1 class="section-title">
+      <span class="icon-bg"><i class="fas fa-utensils"></i></span>
+      Our Delicious Menu
+    </h1>
+
+    <div class="menu-container">
+      <div class="menu-card">
+        <img src="assets/img/cheese burger.jpg" alt="Burger">
+        <h3>🍔 Classic Cheeseburger</h3>
+        <p>Juicy beef patty with cheddar, lettuce, and tomato.</p>
+        <span class="price">$5.99</span>
+        <a href="burger.html" class="btn-order">Order Now</a>
+      </div>
+
+      <div class="menu-card">
+        <img src="assets/img/pizza.jpg" alt="Pizza">
+        <h3>🍕 Margherita Pizza</h3>
+        <p>Fresh basil, mozzarella, and tomato sauce on thin crust.</p>
+        <span class="price">$8.49</span>
+        <a href="pizza.html" class="btn-order">Order Now</a>
+      </div>
+
+      <div class="menu-card">
+        <img src="assets/img/loaded fries.jpg" alt="Fries">
+        <h3> 🍟 Loaded Fries</h3>
+        <p>Golden fries topped with cheese, jalapeños, and sauces.</p>
+        <span class="price">$4.50</span>
+        <a href="fries.html" class="btn-order">Order Now</a>
+      </div>
+
+      <div class="menu-card">
+        <img src="assets/img/chocolate shake.jpg" alt="Shake">
+        <h3>🥤 Choco Milkshake</h3>
+        <p>Creamy chocolate shake with whipped topping & choco chips.</p>
+        <span class="price">$3.99</span>
+        <a href="shake.html" class="btn-order">Order Now</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="banner-dark">
+    <div class="banner-text">
+      <h1>Craving Something <span>Delicious?</span></h1>
+      <p>Explore our handcrafted menu packed with fresh, flavorful delights made just for you.</p>
+      <a href="#" class="btn-primary">Browse Menu</a>
+    </div>
+    <div class="banner-img">
+      <img src="assets/img/banner.jpg" alt="Delicious Pizza">
+    </div>
+  </section>
+
+  <section class="special-deal">
+    <div class="deal-content">
+      <h2><i class="fas fa-fire"></i> Today’s Special Deal</h2>
+      <p class="tagline">🔥 Combo Feast: Burger + Fries + Shake</p>
+      <p class="deal-desc">
+        Get our most loved combo at just <span class="deal-price">$7.99</span>!
+        Fresh, juicy, and packed with flavor – this deal is valid for today only.
+        Don't miss out on the tastiest steal in town!
+      </p>
+      <a href="#" class="btn-deal">Grab This Deal</a>
+    </div>
+    <div class="deal-image">
+      <img src="assets/img/deal pic.jpg" alt="Special Combo Deal">
+    </div>
+  </section>
+
+  <section id="mood-section" style="padding: 40px; text-align: center; background: #100e0b; position: relative;">
+    <h2>🎭 Mood-based AI Recommender</h2>
+    <p>Tell me your mood and I'll surprise you! 💡</p>
+    <input type="text" id="moodInput" placeholder="e.g. happy, sad, romantic"
+      style="padding: 10px; width: 250px; border-radius: 8px; border: 1px solid #ccc;">
+    <button onclick="showMoodRecommendation()"
+      style="padding: 10px 20px; background: #ff5722; color: rgb(202, 176, 176); border: none; border-radius: 8px; margin-left: 10px;">Go</button>
+    <p id="moodRecommendation" style="margin-top: 20px; font-size: 18px; font-weight: bold; color: #444;"></p>
+    <canvas id="animationCanvas"></canvas>
+  </section>
+
+  <section class="order-detail">
+    <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+    <div class="order-items">
+      <div class="item">
+        <span>🍔 Classic Cheeseburger</span>
+        <span>x2</span>
+        <span>$11.98</span>
+      </div>
+      <div class="item">
+        <span>🍟 Loaded Fries</span>
+        <span>x1</span>
+        <span>$4.50</span>
+      </div>
+      <div class="item">
+        <span>🥤 Choco Milkshake</span>
+        <span>x1</span>
+        <span>$3.99</span>
+      </div>
+    </div>
+    <div class="order-totals">
+      <div><strong>Subtotal:</strong> <span>$20.47</span></div>
+      <div><strong>Delivery:</strong> <span>$2.00</span></div>
+      <div class="total"><strong>Total:</strong> <span>$22.47</span></div>
+    </div>
+    <a href="#" class="btn-confirm">Confirm Order</a>
+  </section>
+
+  <section class="about-us">
+    <div class="about-content">
+      <h2><i class="fas fa-info-circle"></i> About Foodies Hub</h2>
+      <p>
+        Welcome to <strong>Foodies Hub</strong> – where every bite tells a story! 🍕
+        We’re passionate about crafting delicious, fresh, and flavorful food that satisfies every craving. From juicy
+        burgers and cheesy pizzas to refreshing milkshakes and gourmet fries — we bring comfort food to your doorstep,
+        hot and ready.
+      </p>
+      <p>
+        Our chefs use handpicked ingredients and traditional recipes blended with a modern twist. Whether it’s a solo
+        snack or a family feast, we’ve got something special for everyone.
+      </p>
+      <p class="motto"><i class="fas fa-star"></i> Eat Fresh. Eat Happy. Eat with Foodies Hub!</p>
+    </div>
+    <div class="about-image">
+      <img src="assets/img/about food.jpg" alt="About Foodies Hub">
+    </div>
+  </section>
+
+  <script>
+    function showMoodRecommendation() {
+      const mood = document.getElementById("moodInput").value.toLowerCase();
+      let suggestion = "";
+      let colorTheme = "";
+
+      if (mood.includes("happy")) {
+        suggestion = "🎉 You're happy! Try our Loaded Fries with extra cheese!";
+        startConfetti();
+      } else if (mood.includes("sad")) {
+        suggestion = "🍫 Feeling low? Our Choco Milkshake will cheer you up!";
+        startSadEmojis();
+      } else if (mood.includes("romantic")) {
+        suggestion = "❤️ How about sharing a Margherita Pizza with someone special?";
+        startHearts();
+      } else {
+        suggestion = "🍽️ Not sure? Try our Special Combo Feast!";
+        colorTheme = "#fff8f0";
+        changeBackground(colorTheme);
+      }
+
+      document.getElementById("moodRecommendation").innerText = suggestion;
+    }
+
+    function changeBackground(color) {
+      document.getElementById("mood-section").style.background = color;
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById("animationCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 20 + 10,
+        color: `hsl(${Math.random() * 360}, 70%, 60%)`
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += 2;
+          if (p.y > canvas.height) p.y = 0;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function startSadEmojis() {
+      const canvas = document.getElementById("animationCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let emojis = Array.from({ length: 50 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        emoji: Math.random() > 0.5 ? "😢" : "😭",
+        size: Math.random() * 30 + 20
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        emojis.forEach(e => {
+          ctx.font = `${e.size}px Arial`;
+          ctx.fillText(e.emoji, e.x, e.y);
+          e.y += 2;
+          if (e.y > canvas.height) {
+            e.y = 0;
+            e.x = Math.random() * canvas.width;
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+
+    function startHearts() {
+      const canvas = document.getElementById("animationCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let hearts = Array.from({ length: 50 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 10 + 10
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hearts.forEach(h => {
+          ctx.fillStyle = "red";
+          ctx.beginPath();
+          ctx.moveTo(h.x, h.y);
+          ctx.bezierCurveTo(h.x - h.size / 2, h.y - h.size / 2, h.x - h.size, h.y + h.size / 3, h.x, h.y + h.size);
+          ctx.bezierCurveTo(h.x + h.size, h.y + h.size / 3, h.x + h.size / 2, h.y - h.size / 2, h.x, h.y);
+          ctx.fill();
+          h.y += 1;
+          if (h.y > canvas.height) h.y = 0;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  </script>
+
+  <div class="contact-container">
+    <h2>📞 Contact Us</h2>
+    <p class="text-center">We’d love to hear from you! Please fill out the form below and we’ll get in touch with you
+      soon.</p>
+
+    <form>
+      <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-control" placeholder="Enter your name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Your Email</label>
+        <input type="email" class="form-control" placeholder="Enter your email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-control" rows="5" placeholder="Write your message..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+
+    <hr>
+    <div class="text-center">
+      <h5>Follow Us</h5>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

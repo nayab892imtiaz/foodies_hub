@@ -1,0 +1,481 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Delicious Fries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: linear-gradient(to right, #fff0e6, #ffe0cc);
+}
+
+.food-navbar {
+  background: #ff5722;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-size: 2rem;
+  color: #fff8e1;
+  text-shadow: 1px 1px #d84315;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #fff176;
+  transform: translateY(-2px);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #ffcc80;
+  width: 0%;
+  left: 0;
+  bottom: -5px;
+  transition: 0.4s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #ff7043;
+    flex-direction: column;
+    width: 200px;
+    border-radius: 0 0 10px 10px;
+    padding: 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Chewy', cursive;
+  background: #fff5e1;
+  color: #333;
+}
+
+.food-navbar {
+  background: #ff5722;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #3e3e3e;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ff5f6d;
+  font-weight: 900;
+  font-family: 'Fredoka One', cursive;
+  text-shadow: 2px 2px 8px #ff9a9e;
+  letter-spacing: 3px;
+  animation: popIn 1s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.fries-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(255, 95, 109, 0.25);
+  padding: 25px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.fries-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, #ff5f6d 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+  border-radius: 24px;
+}
+
+.fries-card:hover::before {
+  opacity: 0.15;
+}
+
+.fries-card:hover {
+  transform: translateY(-15px) rotate(-2deg) scale(1.05);
+  box-shadow: 0 20px 40px rgba(255, 95, 109, 0.45);
+  z-index: 1;
+}
+
+.fries-card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 6px solid #ff5f6d;
+  box-shadow: 0 10px 20px rgba(255, 95, 109, 0.35);
+  background: #fff0f2;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.fries-card:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.fries-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #ff3a4a;
+  font-weight: 700;
+  font-family: 'Fredoka One', cursive;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 4px #ffa1a7;
+  z-index: 2;
+}
+
+.fries-card .description {
+  font-size: 1.1rem;
+  color: #6b4a3e;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.fries-card .ingredients {
+  font-size: 0.95rem;
+  color: #a05a4f;
+  margin-bottom: 18px;
+  font-style: normal;
+  background: #fff0f2;
+  padding: 8px 15px;
+  border-radius: 15px;
+  font-weight: 600;
+  box-shadow: inset 2px 2px 5px rgba(255, 95, 109, 0.15);
+  z-index: 2;
+}
+
+.fries-card .price {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #27ae60;
+  margin-top: auto;
+  text-shadow: 1px 1px 6px #1e8449;
+  z-index: 2;
+}
+
+@media (max-width: 450px) {
+  .fries-card img {
+    width: 130px;
+    height: 130px;
+  }
+  .title {
+    font-size: 2.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar Start ===== -->
+<nav class="food-navbar">
+  <div class="logo">🍔 Foodies</div>
+  <ul class="nav-links">
+    <li><a href="#home">🏠 Home</a></li>
+    <li><a href="#menu">📜 Menu</a></li>
+    <li><a href="#deals">💰 Deals</a></li>
+    <li><a href="#about">ℹ️ About</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+  </ul>
+  <div class="menu-toggle">☰</div>
+</nav>
+<!-- ===== Navbar End ===== -->
+
+
+
+
+  <h1 class="title">🍟 Our Delicious Fries</h1>
+
+  <div class="card-container">
+
+    <div class="fries-card">
+      <img src="assets/img/Classic Fries.jpg" alt="Classic Fries" />
+      <h2>Classic Fries</h2>
+      <p class="description">Golden crispy fries with a perfect balance of salt and crunch.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, salt, vegetable oil</p>
+      <p class="price">$2.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Cheesy Fries.jpg" alt="Cheesy Fries" />
+      <h2>Cheesy Fries</h2>
+      <p class="description">Classic fries topped with melted cheddar cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, cheddar cheese, salt, oil</p>
+      <p class="price">$4.49</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Garlic Parmesan.jpg" alt="Garlic Parmesan Fries" />
+      <h2>Garlic Parmesan</h2>
+      <p class="description">Fries tossed in garlic butter and sprinkled with parmesan cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, garlic, parmesan, butter</p>
+      <p class="price">$4.79</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Spicy Fries.jpg" alt="Spicy Fries" />
+      <h2>Spicy Fries</h2>
+      <p class="description">Fries dusted with a blend of cayenne, paprika, and chili powder.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, chili powder, paprika, cayenne</p>
+      <p class="price">$3.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Bacon Cheese Fries.jpg" alt="Bacon Cheese Fries" />
+      <h2>Bacon Cheese Fries</h2>
+      <p class="description">Loaded fries topped with crispy bacon bits and cheese sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, bacon, cheddar cheese, cheese sauce</p>
+      <p class="price">$5.49</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Sweet Potato Fries.jpg" alt="Sweet Potato Fries" />
+      <h2>Sweet Potato Fries</h2>
+      <p class="description">Sweet and savory fries made from fresh sweet potatoes.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Sweet potatoes, salt, vegetable oil</p>
+      <p class="price">$3.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Truffle Fries.jpg" alt="Truffle Fries" />
+      <h2>Truffle Fries</h2>
+      <p class="description">Fries tossed with truffle oil and parmesan cheese for a gourmet taste.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, truffle oil, parmesan, salt</p>
+      <p class="price">$6.29</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Chili Cheese Fries.jpg" alt="Chili Cheese Fries" />
+      <h2>Chili Cheese Fries</h2>
+      <p class="description">Fries topped with savory chili and melted cheese.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, chili, cheddar cheese</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Curly Fries.jpg" alt="Curly Fries" />
+      <h2>Curly Fries</h2>
+      <p class="description">Crispy, seasoned curly-cut fries with a bold flavor.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, seasoning, oil</p>
+      <p class="price">$3.79</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/loaded fries.jpg" alt="Loaded Fries" />
+      <h2>Loaded Fries</h2>
+      <p class="description">Fries loaded with cheese, sour cream, jalapeños, and bacon.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, cheddar cheese, sour cream, bacon, jalapeños</p>
+      <p class="price">$6.49</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Old Bay Fries.jpg" alt="Old Bay Fries" />
+      <h2>Old Bay Fries</h2>
+      <p class="description">Fries seasoned with zesty Old Bay spice blend.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, Old Bay seasoning, oil</p>
+      <p class="price">$3.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Parmesan Pepper Fries.jpg" alt="Parmesan Pepper Fries" />
+      <h2>Parmesan Pepper Fries</h2>
+      <p class="description">Fries topped with parmesan and freshly cracked black pepper.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, parmesan, black pepper, salt</p>
+      <p class="price">$4.29</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Garlic Fries.jpg" alt="Garlic Fries" />
+      <h2>Garlic Fries</h2>
+      <p class="description">Fries tossed with fresh garlic and parsley for bold flavor.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, garlic, parsley, oil</p>
+      <p class="price">$4.19</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Animal Style Fries.jpg" alt="Animal Style Fries" />
+      <h2>Animal Style Fries</h2>
+      <p class="description">Fries with melted cheese, grilled onions, and secret sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, cheddar, grilled onions, special sauce</p>
+      <p class="price">$5.99</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Crisscut Fries.jpg" alt="Crisscut Fries" />
+      <h2>Crisscut Fries</h2>
+      <p class="description">Thick, crunchy crisscut fries, perfect for dipping.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, salt, oil</p>
+      <p class="price">$3.49</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Salt & Vinegar Fries.jpg" alt="Salt & Vinegar Fries" />
+      <h2>Salt & Vinegar Fries</h2>
+      <p class="description">Fries tossed with tangy vinegar and sea salt.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, malt vinegar, sea salt, oil</p>
+      <p class="price">$3.89</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Cajun Fries.jpg" alt="Cajun Fries" />
+      <h2>Cajun Fries</h2>
+      <p class="description">Spicy fries seasoned with Cajun spices for a southern kick.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, Cajun spice, oil</p>
+      <p class="price">$4.19</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Herbed Fries.jpg" alt="Herbed Fries" />
+      <h2>Herbed Fries</h2>
+      <p class="description">Fries tossed in a blend of fresh herbs and garlic.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, rosemary, thyme, garlic, oil</p>
+      <p class="price">$4.49</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/BBQ Frie.jpg" alt="BBQ Fries" />
+      <h2>BBQ Fries</h2>
+      <p class="description">Fries drizzled with smoky BBQ sauce and topped with cheddar.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, BBQ sauce, cheddar cheese</p>
+      <p class="price">$5.59</p>
+    </div>
+
+    <div class="fries-card">
+      <img src="assets/img/Chili Garlic Fries.jpg" alt="Chili Garlic Fries" />
+      <h2>Chili Garlic Fries</h2>
+      <p class="description">Spicy fries with chili flakes and garlic butter sauce.</p>
+      <p class="ingredients"><strong>Ingredients:</strong> Potatoes, chili flakes, garlic butter</p>
+      <p class="price">$4.79</p>
+    </div>
+
+  </div>
+
+</body>
+</html> 
+
+
+
